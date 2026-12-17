@@ -116,6 +116,24 @@ h1, h2, h3, h4, p { margin: 0; }
 .journal-group h3 { background: var(--research); }
 .conference-group h3 { background: var(--media); }
 .publication-group .pub-list li:first-child { border-top: 0; }
+.publication-group .pub-list li.featured-paper {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-left-width: 5px;
+  border-radius: 10px;
+  background: var(--teaching);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.featured-paper-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--canvas-ink);
+  font: 700 .73rem/1.2 var(--mono);
+}
 .paper-links { display: flex; flex-direction: column; align-items: stretch; justify-self: start; gap: 6px; text-align: center; }
 .award-description { border-top: 1px solid #A7B0C4; padding: 12px 14px 14px; }
 .record.award > .award-description { margin-top: 0; }
