@@ -97,10 +97,14 @@ h1, h2, h3, h4, p { margin: 0; }
 .page-heading.thanks-heading { background: var(--thanks); }
 .thanks-heading h1 { max-width: 18ch; }
 .thanks-tiles {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 17px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto);
+  gap: 14px 17px; padding-bottom: 19px;
 }
-.thanks-column { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
-.thanks-column + .thanks-column { padding-top: 19px; }
+.thanks-column {
+  display: grid; grid-row: span 3; grid-template-rows: subgrid;
+  list-style: none; margin: 0; padding: 0;
+}
+.thanks-column + .thanks-column { position: relative; top: 19px; }
 .thanks-column li {
   padding: 14px; border: 1.5px solid var(--ink); border-radius: 15px; background: var(--teaching);
 }
@@ -111,8 +115,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .thanks-column h2 { margin-bottom: .25em; font-size: clamp(1rem, 2.4vw, 1.3rem); letter-spacing: -.025em; line-height: 1.15; }
 .thanks-column p { font-size: .9rem; line-height: 1.42; }
 @media (max-width: 540px) {
-  .thanks-tiles { grid-template-columns: 1fr; gap: 14px; }
-  .thanks-column + .thanks-column { padding-top: 0; }
+  .thanks-tiles { grid-template-columns: 1fr; grid-template-rows: none; padding-bottom: 0; }
+  .thanks-column { grid-row: auto; grid-template-rows: none; gap: 14px; }
+  .thanks-column + .thanks-column { top: 0; }
 }
 .page-body { padding: clamp(16px, 4vw, 36px); }
 .page-body > h2 {
